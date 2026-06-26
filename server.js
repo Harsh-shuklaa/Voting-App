@@ -1,8 +1,9 @@
 const expres = require("express");
 
 const userRouter= require('./routes/userRoutes')
+const candidateRouter= require('./routes/CandidateRoutes')
 
-
+const {jwtAuthMiddleware} = require('./jwt');
 
 const db = require('./db')
 
@@ -16,6 +17,7 @@ app.get("/", (req, res) => {
 });
 
 app.use('/user',userRouter)
+app.use('/candidate',candidateRouter)
 
 app.listen(3000, () => {
   console.log("server is runnning at port 3000 ");

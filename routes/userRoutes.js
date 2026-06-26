@@ -83,7 +83,7 @@ console.log(userId);
    }
 })
 
-route.put('profile/password',jwtAuthMiddleware,async()=>{
+route.put('/profile/password',jwtAuthMiddleware,async()=>{
    try {
       const userId = req.user.id;          //Extract the id fronm the token 
       const {currentPassword,newPassword}= req.body //Extract new and current password from the body ;
